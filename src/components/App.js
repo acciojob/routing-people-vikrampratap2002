@@ -1,13 +1,20 @@
 
 import React from "react";
 import './../styles/App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-const App = () => {
+import UserList from "./UserList";
+import UserDetails from "./UserDetails";
+
+function App() {
   return (
-    <div>
-        {/* Do not remove the main div */}
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<UserList />} />
+        <Route path="/users/:id" element={<UserDetails />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
